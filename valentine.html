@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Valentine?</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+      background: linear-gradient(135deg, #ff5f8f, #ff9a9e);
+      color: #fff;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .card {
+      background: rgba(0,0,0,0.25);
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      max-width: 90%;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    button {
+      font-size: 1.2rem;
+      padding: 0.8rem 1.6rem;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    #yesBtn {
+      background: #2ecc71;
+      color: #fff;
+      margin-right: 1rem;
+    }
+
+    #noBtn {
+      background: #e74c3c;
+      color: #fff;
+      position: absolute;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="questionCard">
+    <h1>Will you be my Valentine? 💖</h1>
+    <p>Go on… press <strong>NO</strong>. I dare you.</p>
+    <button id="yesBtn">YES 💘</button>
+    <button id="noBtn">NO 😏</button>
+  </div>
+
+  <div class="card hidden" id="yesCard">
+    <h1>Best decision ever 💕</h1>
+    <p>
+      I choose you. Always.<br><br>
+      Happy Valentine’s Day, Irene ❤️
+    </p>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const questionCard = document.getElementById("questionCard");
+    const yesCard = document.getElementById("yesCard");
+
+    function moveNoButton() {
+      const padding = 20;
+      const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+      const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+    }
+
+    // initial placement
+    moveNoButton();
+
+    noBtn.addEventListener("click", moveNoButton);
+    noBtn.addEventListener("touchstart", moveNoButton);
+
+    yesBtn.addEventListener("click", () => {
+      questionCard.classList.add("hidden");
+      yesCard.classList.remove("hidden");
+    });
+  </script>
+
+</body>
+</html>
